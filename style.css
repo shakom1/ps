@@ -18,21 +18,18 @@ body {
     background-image:
         linear-gradient(
             90deg,
-            #080809 0%,
-            rgba(8, 8, 9, 0.85) 8%,
-            rgba(8, 8, 9, 0) 22%,
-            rgba(8, 8, 9, 0) 78%,
-            rgba(8, 8, 9, 0.85) 92%,
-            #080809 100%
+            rgba(8, 8, 9, 0.72) 0%,
+            rgba(8, 8, 9, 0.35) 10%,
+            rgba(8, 8, 9, 0) 24%,
+            rgba(8, 8, 9, 0) 76%,
+            rgba(8, 8, 9, 0.35) 90%,
+            rgba(8, 8, 9, 0.72) 100%
         ),
         linear-gradient(
             180deg,
-            rgba(155, 20, 45, 0.48) 0%,
-            rgba(130, 16, 37, 0.34) 3.4%,
-            rgba(95, 12, 28, 0.20) 6.8%,
-            rgba(58, 8, 17, 0.09) 10.1%,
-            rgba(26, 4, 10, 0.03) 12.8%,
-            rgba(8, 8, 9, 0) 15%
+            rgba(155, 20, 45, 0.32) 0%,
+            rgba(95, 12, 28, 0.14) 10%,
+            rgba(8, 8, 9, 0) 20%
         );
     background-position: center top;
     background-repeat: no-repeat;
@@ -40,13 +37,23 @@ body {
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
 }
 
+/* طبقة الصورة الخلفية إن وُجدت في HTML */
+#site-background-image {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
 body::before {
     content: "";
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     z-index: 0;
     pointer-events: none;
     background-image: url("waves.svg");
@@ -64,6 +71,9 @@ body::before {
 #mods {
     position: relative;
     z-index: 1;
+    background: transparent !important;
+    opacity: 1 !important;
+    filter: none !important;
 }
 
 h1 {
@@ -116,46 +126,22 @@ hr {
     );
 }
 
-#progress {
-    display: block;
-}
-
-#menu {
-    display: block;
-}
-
-#crypto {
-    display: none;
-}
-
-#tools {
-    display: none;
-}
-
-#lnx {
-    display: none;
-}
-
-#mods {
-    display: none;
-}
+#progress { display: block; }
+#menu     { display: block; }
+#crypto   { display: none; }
+#tools    { display: none; }
+#lnx      { display: none; }
+#mods     { display: none; }
 
 .btn {
-    background: linear-gradient(
-        180deg,
-        #07508a 0%,
-        #003263 100%
-    );
+    background: linear-gradient(180deg, #07508a 0%, #003263 100%);
     color: #ffffff;
     width: 227px;
     height: 46px;
     padding-bottom: 5px;
     text-align: center;
     font-size: 20px;
-    margin-top: 8px;
-    margin-bottom: 8px;
-    margin-left: 5px;
-    margin-right: 5px;
+    margin: 8px 5px;
     border: 1px solid #17619a;
     border-radius: 5px;
     box-shadow:
@@ -166,11 +152,7 @@ hr {
 }
 
 .btn:hover {
-    background: linear-gradient(
-        180deg,
-        #0876c5 0%,
-        #004b91 100%
-    );
+    background: linear-gradient(180deg, #0876c5 0%, #004b91 100%);
     border-color: #268bd0;
     box-shadow: 0 0 12px rgba(0, 105, 217, 0.4);
 }
@@ -180,64 +162,39 @@ hr {
 }
 
 .btn-onln {
-    background: linear-gradient(
-        180deg,
-        #167b16 0%,
-        #084708 100%
-    );
+    background: linear-gradient(180deg, #167b16 0%, #084708 100%);
     border-color: #268c26;
 }
 
 .btn-onln:hover {
-    background: linear-gradient(
-        180deg,
-        #229b22 0%,
-        #106510 100%
-    );
+    background: linear-gradient(180deg, #229b22 0%, #106510 100%);
     border-color: #40bd40;
     box-shadow: 0 0 12px rgba(30, 150, 30, 0.4);
 }
 
 .btn-alt {
-    background: linear-gradient(
-        180deg,
-        #a52b0b 0%,
-        #6b1905 100%
-    );
+    background: linear-gradient(180deg, #a52b0b 0%, #6b1905 100%);
     border-color: #bd4725;
 }
 
 .btn-alt:hover {
-    background: linear-gradient(
-        180deg,
-        #d44216 0%,
-        #8f2308 100%
-    );
+    background: linear-gradient(180deg, #d44216 0%, #8f2308 100%);
     border-color: #e56a3c;
     box-shadow: 0 0 12px rgba(190, 55, 15, 0.4);
 }
 
 .btn-multi {
-    background: linear-gradient(
-        180deg,
-        #c17b0b 0%,
-        #805006 100%
-    );
+    background: linear-gradient(180deg, #c17b0b 0%, #805006 100%);
     border-color: #d49a2c;
 }
 
 .btn-multi:hover {
-    background: linear-gradient(
-        180deg,
-        #e09a19 0%,
-        #a96b08 100%
-    );
+    background: linear-gradient(180deg, #e09a19 0%, #a96b08 100%);
     border-color: #f0b944;
     box-shadow: 0 0 12px rgba(210, 145, 20, 0.4);
 }
 
 @media (orientation: portrait) {
-
     body {
         background-size: 100% 100%, 100% 780px;
         background-position: center top, center top;
@@ -249,6 +206,3 @@ hr {
         background-position: center 4vw;
     }
 }
-
-/* Keep the shared photo background at full brightness on every page. */
-#site-background-image { opacity: 1 !important; filter: none !important; }

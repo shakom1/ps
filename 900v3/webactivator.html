@@ -1,0 +1,66 @@
+<html>
+<link rel="stylesheet" href="../style.css">
+<body>
+<h1 style="margin-top: 17px;">Loading Payload... Please Wait !!!</h1>
+<hr><br><br><br><br><br><br><br><br><br><br><br><h1 style="font-size:30px;">This will take a time between 20 and 40 seconds ...</h1>
+<div style="opacity: 0">
+<p><i>Italic text</i></p>
+<table>
+<tr>
+<th>H1</th>
+<th>H2</th>
+<th>H3</th>
+</tr>
+<tr>
+<td>text</td>
+<td><input value="text"/></td>
+<td><button>text</button></td>
+</tr>
+</table>
+</div>
+<script>
+function loadScript(path)
+{
+    var xhr = new XMLHttpRequest(path);
+    xhr.open("GET", path, false);
+    xhr.send('');
+    return xhr.responseText;
+}
+
+setTimeout(function(){
+eval.call(window, loadScript('netcat.js')
++loadScript('exploit.js')
++loadScript('malloc.js')
++loadScript('rop2.js')
++loadScript('syscalls.js')
++loadScript('syscalls2.js')
++loadScript('payload.js')
++loadScript('relocator.js')
++loadScript('frontend.js'));
+document.getElementById('q').innerHTML = 'Some other text';
+}, 50);
+</script>
+<script>
+/* Shared full-brightness background image on every page; supports img.jpg in this folder or a parent folder. */
+(function () {
+    const candidates = ['img.jpg', '../img.jpg', '../../img.jpg', '../../../img.jpg'];
+    function show(url) {
+        if (document.getElementById('site-background-image')) return;
+        const layer = document.createElement('div');
+        layer.id = 'site-background-image';
+        layer.style.cssText = 'position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("' + url + '");background-position:center center;background-size:cover;background-repeat:no-repeat;opacity:1;filter:none;';
+        document.body.insertBefore(layer, document.body.firstChild);
+    }
+    function test(i) {
+        if (i >= candidates.length) return;
+        const probe = new Image();
+        probe.onload = function () { show(candidates[i]); };
+        probe.onerror = function () { test(i + 1); };
+        probe.src = candidates[i] + '?bgcheck=1';
+    }
+    if (document.body) test(0);
+    else document.addEventListener('DOMContentLoaded', function () { test(0); }, {once:true});
+})();
+</script>
+</body>
+</html>
